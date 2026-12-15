@@ -7,3 +7,10 @@
 ## T1
 Migration chỉ bổ sung bảng/index maintenance và cột thiếu, không reset bảng cũ. Domain kiểm ngày thực, biên bao gồm hai đầu, trùng đợt cùng phòng, hủy mềm. Thử với lịch active và lịch đã hủy, so toàn bộ trường trước/sau.
 - Tự kiểm T1: node --test test/maintenance.test.js pass 5/5. T1 hoàn thành, sang T2.
+
+## T2
+- Thêm API tạo/hủy/liệt kê đợt, cảnh báo suy ra trong GET rooms/bookings. Chặn tạo mới/đổi giờ bằng máy chủ trong transaction, trước mọi thay đổi booking.
+- Test trên DB legacy gồm 3 lịch active và 1 lịch hủy; thêm ca schema thiếu cancelled_at và restart API cùng file DB.
+- Lần đầu 8 pass, 2 bị hủy do helper gọi stop hai lần với process đã bị signal (exitCode vẫn null). Sửa helper stop idempotent; không đổi nghiệp vụ để né kiểm.
+- Kiểm lại npm test: 10/10 pass. T2 hoàn thành, sang T3.
+- Đã nhận đủ 4 câu trả lời người dùng, khớp quy tắc v2; commit c264f1e ghi xác nhận.
