@@ -32,3 +32,6 @@ API lỗi JSON trả 400, lỗi bất ngờ 500 tiếng Việt. Server xử lý 
 
 ## Duyệt và sửa v1 → v2
 Agent tự rà soát: v1 thiếu quyết định biên/ngữ nghĩa hủy và chứng minh persistence. V2 chốt 6 quy tắc, 9 AC, HTTP status, cảnh báo suy ra thay vì cập nhật booking, so full row và thử restart trên DB cũ. Việc duyệt này là rà soát của agent; câu trả lời người dùng đến sau sẽ được ghi và áp dụng rõ ràng.
+
+## Xác nhận sau hỏi đáp
+Đã nhận đủ bốn câu trả lời thật của người dùng sau T1: tính cả đầu/cuối; giữ nguyên lịch và cho tự hủy; cảnh báo lịch/phòng, không email; hủy mềm bảo trì mở đặt lại và không khôi phục booking hủy. Những câu trên thay trạng thái giả định v2 thành quyết định đã chốt; nghiệp vụ không thay đổi. Xem nguyên câu trả lời tại discussion.md.
