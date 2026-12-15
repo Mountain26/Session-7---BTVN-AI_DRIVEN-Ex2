@@ -7,6 +7,8 @@
     "dev": "vite --port 5190 --strictPort",
     "build": "vite build",
     "test": "node --test test/maintenance.test.js test/api.test.js",
+    "test:ui": "playwright test",
+    "prove:data": "node scripts/prove-data.js",
     "show:bookings": "node server/show-bookings.js"
   },
   "dependencies": {

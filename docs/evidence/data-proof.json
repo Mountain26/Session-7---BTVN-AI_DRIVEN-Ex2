@@ -1,0 +1,35 @@
+{
+  "oldBookingIds": [
+    1,
+    2,
+    3
+  ],
+  "beforeCount": 3,
+  "afterCount": 3,
+  "everyOriginalFieldEqual": true,
+  "firstDay": {
+    "status": 409,
+    "body": {
+      "error": "Phòng đang bảo trì trong ngày này, không thể đặt hoặc đổi giờ"
+    }
+  },
+  "lastDay": {
+    "status": 409,
+    "body": {
+      "error": "Phòng đang bảo trì trong ngày này, không thể đặt hoặc đổi giờ"
+    }
+  },
+  "reschedule": {
+    "status": 409,
+    "body": {
+      "error": "Phòng đang bảo trì trong ngày này, không thể đặt hoặc đổi giờ"
+    }
+  },
+  "restartSameDatabase": {
+    "periodsRetained": true,
+    "warningRetained": true,
+    "newBookingStatus": 409
+  },
+  "maintenanceId": 1,
+  "runAt": "2026-12-15T03:54:22.637Z"
+}
