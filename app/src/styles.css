@@ -257,6 +257,13 @@ select {
   font-size: 0.92rem;
 }
 
+.maintenance-warning { padding: 12px; border: 1px solid #e2b96e; border-radius: 8px; background: #fff7e5; color: #704700; overflow-wrap: anywhere; }
+.maintenance-warning p { margin: 6px 0; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; }
+.booking-actions, .app-nav { flex-wrap: wrap; }
+.booking-list { margin-top: 12px; }
+@media (max-width: 540px) { body { padding: 14px; } }
+
 .room-book-btn {
   width: 100%;
 }

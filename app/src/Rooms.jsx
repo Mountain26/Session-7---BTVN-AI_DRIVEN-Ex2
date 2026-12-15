@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react';
+import {formatDate} from './api.js';
 
 export default function Rooms({onBookRoom}) {
   const [rooms, setRooms] = useState([]);
@@ -54,6 +55,10 @@ export default function Rooms({onBookRoom}) {
             <div className="room-card-info">
               <h2 className="room-name">{room.name}</h2>
               <p className="room-capacity">Sức chứa: {room.capacity} người</p>
+              {room.maintenances.length > 0 && <div className="maintenance-warning">
+                <strong>Lịch bảo trì — không nhận đặt trong các ngày sau:</strong>
+                {room.maintenances.map(period => <p key={period.id}>{formatDate(period.startDate)} – {formatDate(period.endDate)} (tính cả hai ngày): {period.reason}</p>)}
+              </div>}
             </div>
             <button
               type="button"

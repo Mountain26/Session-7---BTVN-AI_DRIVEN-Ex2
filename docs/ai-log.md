@@ -14,3 +14,9 @@ Migration chỉ bổ sung bảng/index maintenance và cột thiếu, không res
 - Lần đầu 8 pass, 2 bị hủy do helper gọi stop hai lần với process đã bị signal (exitCode vẫn null). Sửa helper stop idempotent; không đổi nghiệp vụ để né kiểm.
 - Kiểm lại npm test: 10/10 pass. T2 hoàn thành, sang T3.
 - Đã nhận đủ 4 câu trả lời người dùng, khớp quy tắc v2; commit c264f1e ghi xác nhận.
+
+## T3
+- Form tạo/hủy đợt chung không vai trò, danh sách thẻ gồm lịch sử đã hủy, số lịch ảnh hưởng, xác nhận hủy.
+- Cảnh báo trên thẻ phòng, form đặt và thẻ lịch; giữ lịch cũ, hủy lịch vẫn cần xác nhận. Hash giữ màn hình khi reload; dữ liệu tải lại từ API.
+- Nâng Vite từ bản starter lên 7.3.8 và thêm Playwright cho browser, npm install báo 0 vulnerabilities.
+- Tự kiểm npm run build: pass, 33 modules. T3 hoàn thành; sang T4 để bấm trình duyệt và chụp dữ liệu demo.

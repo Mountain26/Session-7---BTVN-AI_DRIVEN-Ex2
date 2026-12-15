@@ -9,6 +9,13 @@
     "test": "node --test test/maintenance.test.js test/api.test.js",
     "show:bookings": "node server/show-bookings.js"
   },
-  "dependencies": {"react": "19.1.1", "react-dom": "19.1.1"},
-  "devDependencies": {"vite": "7.1.5", "@vitejs/plugin-react": "5.0.2"}
+  "dependencies": {
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@vitejs/plugin-react": "5.0.2",
+    "vite": "7.3.8"
+  }
 }

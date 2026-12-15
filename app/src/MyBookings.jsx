@@ -22,6 +22,7 @@ export default function MyBookings({onBookRoom}) {
   const [editStartTime, setEditStartTime] = useState('');
   const [editEndTime, setEditEndTime] = useState('');
   const [editError, setEditError] = useState('');
+  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -45,7 +46,7 @@ export default function MyBookings({onBookRoom}) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [version]);
 
   const cancelBooking = async (id) => {
     setCancellingId(id);
@@ -119,7 +120,8 @@ export default function MyBookings({onBookRoom}) {
 
   return (
     <section className="my-bookings">
-      {error && <p className="error-text">{error}</p>}
+      <button className="btn-secondary" onClick={() => setVersion(v => v + 1)}>Làm mới lịch</button>
+      {error && <p role="alert" className="error-text">{error}</p>}
       {bookings.length === 0 ? (
         <div className="empty-state">
           <p>Bạn chưa có lịch đặt phòng nào.</p>
@@ -189,6 +191,11 @@ export default function MyBookings({onBookRoom}) {
                     )}
                   </div>
                 </div>
+                {booking.maintenance && <div className="maintenance-warning" role="note">
+                  <strong>Lịch bị ảnh hưởng bởi bảo trì — không thể sử dụng phòng.</strong>
+                  <p>{formatDate(booking.maintenance.startDate)} – {formatDate(booking.maintenance.endDate)} (tính cả hai ngày): {booking.maintenance.reason}</p>
+                  <p>Bạn có thể hủy lịch hoặc liên hệ để sắp xếp phòng khác. Lịch này vẫn được giữ cho đến khi bạn hủy.</p>
+                </div>}
                 {isEditing && (
                   <form className="booking-edit-form" onSubmit={(event) => saveTimeChange(event, booking.id)}>
                     <div className="booking-edit-fields">
@@ -209,7 +216,7 @@ export default function MyBookings({onBookRoom}) {
                         />
                       </label>
                     </div>
-                    {editError && <p className="booking-edit-error">{editError}</p>}
+                    {editError && <p role="alert" className="booking-edit-error">{editError}</p>}
                     <div className="booking-edit-actions">
                       <button type="submit" className="btn-primary" disabled={savingId === booking.id}>
                         Lưu giờ

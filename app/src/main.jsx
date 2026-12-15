@@ -1,18 +1,21 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import BookingForm from './BookingForm.jsx';
 import MyBookings from './MyBookings.jsx';
 import Rooms from './Rooms.jsx';
+import Maintenance from './Maintenance.jsx';
 import './styles.css';
 
 const TITLES = {
   rooms: 'Phòng họp',
   book: 'Đặt phòng họp',
   my: 'Lịch của tôi',
+  maintenance: 'Bảo trì phòng',
 };
 
 function App() {
-  const [screen, setScreen] = useState('rooms');
+  const [screen, setScreen] = useState(() => Object.hasOwn(TITLES, location.hash.slice(1)) ? location.hash.slice(1) : 'rooms');
+  useEffect(() => {location.hash = screen;}, [screen]);
   const [selectedRoomId, setSelectedRoomId] = useState(null);
 
   const handleBookRoom = (roomId) => {
@@ -25,6 +28,7 @@ function App() {
       <header className="app-header">
         <h1>{TITLES[screen]}</h1>
         <nav className="app-nav" aria-label="Điều hướng chính">
+          <button type="button" className={screen === 'maintenance' ? 'nav-btn active' : 'nav-btn'} onClick={() => setScreen('maintenance')}>Bảo trì phòng</button>
           <button
             type="button"
             className={screen === 'rooms' ? 'nav-btn active' : 'nav-btn'}
@@ -51,6 +55,7 @@ function App() {
       {screen === 'rooms' && <Rooms onBookRoom={handleBookRoom} />}
       {screen === 'book' && <BookingForm initialRoomId={selectedRoomId} />}
       {screen === 'my' && <MyBookings onBookRoom={() => handleBookRoom()} />}
+      {screen === 'maintenance' && <Maintenance />}
     </main>
   );
 }
